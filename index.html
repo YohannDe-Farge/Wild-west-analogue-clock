@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wild West Clock</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rye&display=swap');
+        
+        body {
+            background-color: #8B4513;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23703d15' fill-opacity='0.4' fill-rule='evenodd'/%3E%3C/svg%3E");
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Rye', cursive;
+        }
+        
+        .clock-container {
+            position: relative;
+        }
+        
+        .wanted-poster {
+            width: 380px;
+            height: 440px;
+            background-color: #e3cb9e;
+            border: 15px solid #54350d;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), inset 0 0 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            border-radius: 5px;
+            padding-top: 20px;
+        }
+        
+        .poster-title {
+            font-size: 22px;
+            color: #54350d;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .poster-subtitle {
+            font-size: 16px;
+            color: #54350d;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .clock {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background-color: #c4a47c;
+            border: 10px solid #7d5a3c;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5), 0 0 0 5px #54350d;
+            position: relative;
+            margin-bottom: 15px;
+        }
+        
+        .clock-face {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23805f3f' fill-opacity='0.2' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .clock-center {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background-color: #54350d;
+            border: 4px solid #7d5a3c;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+        
+        .hand {
+            position: absolute;
+            bottom: 50%;
+            left: 50%;
+            transform-origin: bottom center;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+        
+        .hour-hand {
+            width: 8px;
+            height: 60px;
+            background-color: #54350d;
+            border: 1px solid #000;
+            z-index: 7;
+            border-top-left-radius: 50%;
+            border-top-right-radius: 50%;
+        }
+        
+        .minute-hand {
+            width: 6px;
+            height: 90px;
+            background-color: #5f3e1b;
+            border: 1px solid #000;
+            z-index: 8;
+            border-top-left-radius: 50%;
+            border-top-right-radius: 50%;
+        }
+        
+        .second-hand {
+            width: 2px;
+            height: 110px;
+            background-color: #964B00;
+            z-index: 9;
+            border-top-left-radius: 50%;
+            border-top-right-radius: 50%;
+        }
+        
+        .hour-marks {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .hour-mark {
+            position: absolute;
+            width: 6px;
+            height: 15px;
+            background-color: #54350d;
+            top: 15px;
+            left: 50%;
+            transform-origin: 50% 135px;
+            border-radius: 3px;
+        }
+        
+        .minute-mark {
+            position: absolute;
+            width: 3px;
+            height: 7px;
+            background-color: #7d5a3c;
+            top: 15px;
+            left: 50%;
+            transform-origin: 50% 135px;
+            border-radius: 1px;
+        }
+        
+        .number {
+            position: absolute;
+            font-size: 22px;
+            font-weight: bold;
+            color: #54350d;
+            text-align: center;
+            width: 30px;
+            height: 30px;
+            line-height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .bullet-holes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .bullet-hole {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #54350d;
+            border-radius: 50%;
+            box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.8);
+        }
+        
+        .bullet-hole::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #000;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .reward {
+            font-size: 18px;
+            color: #54350d;
+            text-align: center;
+            margin-top: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="clock-container">
+        <div class="wanted-poster">
+            <div class="poster-title">WANTED</div>
+            <div class="poster-subtitle">Dead or Alive</div>
+            <div class="clock">
+                <div class="clock-face">
+                    <!-- Hour marks will be added by JavaScript -->
+                    <div class="hour-marks"></div>
+                    <!-- Numbers will be added by JavaScript -->
+                    <div class="hand hour-hand"></div>
+                    <div class="hand minute-hand"></div>
+                    <div class="hand second-hand"></div>
+                    <div class="clock-center"></div>
+                </div>
+            </div>
+            <div class="reward">REWARD: TIME</div>
+            <div class="bullet-holes"></div>
+        </div>
+    </div>
+
+    <script>
+        // Create hour and minute marks
+        const hourMarksContainer = document.querySelector('.hour-marks');
+        const clockFace = document.querySelector('.clock-face');
+        
+        // Position numbers around the clock
+        const numbers = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+        const clockRadius = 140; // Half of clock width/height
+        const numberRadius = clockRadius * 0.67; // Position numbers closer to center for better placement
+        
+        numbers.forEach((num, i) => {
+            // Create hour mark
+            const hourMark = document.createElement('div');
+            hourMark.className = 'hour-mark';
+            hourMark.style.transform = `rotate(${i * 30}deg)`;
+            hourMarksContainer.appendChild(hourMark);
+            
+            // Create number
+            const number = document.createElement('div');
+            number.className = 'number';
+            number.textContent = num;
+            
+            // Calculate position - adjust angles to start with 12 at top
+            const angle = (i * 30 - 90) * (Math.PI / 180);
+            const x = numberRadius * Math.cos(angle);
+            const y = numberRadius * Math.sin(angle);
+            
+            // Base positioning
+            number.style.left = `calc(50% + ${x}px - 15px)`;
+            number.style.top = `calc(50% + ${y}px - 15px)`;
+            
+            // Fine-tuned individual adjustments for each number
+            if (num === 1) {
+                number.style.left = `calc(50% + ${x}px - 13px)`;
+            } else if (num === 2) {
+                number.style.left = `calc(50% + ${x}px - 14px)`;
+                number.style.top = `calc(50% + ${y}px - 14px)`;
+            } else if (num === 3) {
+                number.style.left = `calc(50% + ${x}px - 12px)`;
+            } else if (num === 4) {
+                number.style.left = `calc(50% + ${x}px - 15px)`;
+                number.style.top = `calc(50% + ${y}px - 16px)`;
+            } else if (num === 5) {
+                number.style.left = `calc(50% + ${x}px - 15px)`;
+                number.style.top = `calc(50% + ${y}px - 15px)`;
+            } else if (num === 6) {
+                number.style.left = `calc(50% + ${x}px - 15px)`;
+                number.style.top = `calc(50% + ${y}px - 13px)`;
+            } else if (num === 7) {
+                number.style.left = `calc(50% + ${x}px - 15px)`;
+                number.style.top = `calc(50% + ${y}px - 15px)`;
+            } else if (num === 8) {
+                number.style.left = `calc(50% + ${x}px - 15px)`;
+                number.style.top = `calc(50% + ${y}px - 16px)`;
+            } else if (num === 9) {
+                number.style.left = `calc(50% + ${x}px - 18px)`;
+            } else if (num === 10) {
+                number.style.left = `calc(50% + ${x}px - 17px)`;
+                number.style.top = `calc(50% + ${y}px - 14px)`;
+            } else if (num === 11) {
+                number.style.left = `calc(50% + ${x}px - 16px)`;
+                number.style.top = `calc(50% + ${y}px - 14px)`;
+            } else if (num === 12) {
+                number.style.left = `calc(50% + ${x}px - 15px)`;
+                number.style.top = `calc(50% + ${y}px - 17px)`;
+            }
+            
+            clockFace.appendChild(number);
+            
+            // Create minute marks between hour marks
+            for (let j = 1; j < 5; j++) {
+                const minuteMark = document.createElement('div');
+                minuteMark.className = 'minute-mark';
+                minuteMark.style.transform = `rotate(${i * 30 + j * 6}deg)`;
+                hourMarksContainer.appendChild(minuteMark);
+            }
+        });
+        
+        // Add bullet holes
+        const bulletHolesContainer = document.querySelector('.bullet-holes');
+        const bulletHolePositions = [
+            { top: '10%', left: '5%' },
+            { top: '15%', right: '7%' },
+            { top: '90%', left: '12%' },
+            { top: '80%', right: '15%' }
+        ];
+        
+        bulletHolePositions.forEach(pos => {
+            const bulletHole = document.createElement('div');
+            bulletHole.className = 'bullet-hole';
+            
+            for (const [prop, value] of Object.entries(pos)) {
+                bulletHole.style[prop] = value;
+            }
+            
+            bulletHolesContainer.appendChild(bulletHole);
+        });
+        
+        // Clock hands
+        const hourHand = document.querySelector('.hour-hand');
+        const minuteHand = document.querySelector('.minute-hand');
+        const secondHand = document.querySelector('.second-hand');
+        
+        function updateClock() {
+            const now = new Date();
+            const hours = now.getHours() % 12;
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            const milliseconds = now.getMilliseconds();
+            
+            // Calculate the angles for each hand
+            const hourDegrees = (hours * 30) + (minutes * 0.5);
+            const minuteDegrees = (minutes * 6) + (seconds * 0.1);
+            const secondDegrees = (seconds * 6) + (milliseconds * 0.006);
+            
+            // Apply rotations
+            hourHand.style.transform = `translateX(-50%) rotate(${hourDegrees}deg)`;
+            minuteHand.style.transform = `translateX(-50%) rotate(${minuteDegrees}deg)`;
+            secondHand.style.transform = `translateX(-50%) rotate(${secondDegrees}deg)`;
+            
+            requestAnimationFrame(updateClock);
+        }
+        
+        // Add distressed effect
+        function addDistressedEffect() {
+            const poster = document.querySelector('.wanted-poster');
+            const randomRotation = (Math.random() * 2 - 1) * 1.5;
+            poster.style.transform = `rotate(${randomRotation}deg)`;
+            
+            // Add some random tears and creases
+            const numTears = 3 + Math.floor(Math.random() * 3);
+            for (let i = 0; i < numTears; i++) {
+                const tear = document.createElement('div');
+                tear.style.position = 'absolute';
+                tear.style.width = '2px';
+                tear.style.height = Math.random() * 15 + 5 + 'px';
+                tear.style.backgroundColor = 'rgba(0,0,0,0.1)';
+                tear.style.top = Math.random() * 100 + '%';
+                tear.style.left = Math.random() * 100 + '%';
+                tear.style.transform = `rotate(${Math.random() * 360}deg)`;
+                poster.appendChild(tear);
+            }
+        }
+        
+        // Start the clock
+        updateClock();
+        addDistressedEffect();
+    </script>
+</body>
+</html>
